@@ -45,8 +45,10 @@ fi
 echo "Successfully created and linked the remote!"
 
 # 可选：进行首次提交
-    read -p "是否进行首次提交并推送到 main 分支? (y/n): " confirm
-    if [[ "$confirm" == "y" ]]; then
+    read -p -n 1 "是否进行首次提交并推送到 main 分支? (y/n): " confirm
+echo ""
+    if [[ "${confirm,,}" == "y" ]]; then
+
 # 确保有东西可以提交
     if [ -z "$(ls -A | grep -v '.git')"];then
 echo "# $REPO_NAME" > README.md
@@ -55,6 +57,8 @@ echo "# $REPO_NAME" > README.md
         git commit -m "Initial commit"
         git branch -M main
         git push -u origin main
-    fi
+    
+else
+echo "Operation is cancelled!"
 }
 git_auto_init
